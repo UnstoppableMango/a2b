@@ -1,5 +1,6 @@
 {
   pkgs,
+  docker2nix,
   gossamer,
   kube-vip,
   likec4,
@@ -21,6 +22,7 @@ let
 in
 {
   buf = pkgs.callPackage ./buf { };
+  docker2nix = pkgs.callPackage ./docker2nix { inherit docker2nix; };
   flux = pkgs.callPackage ./flux { };
   gossamer = pkgs.callPackage ./gossamer { inherit gossamer; };
   kube-vip = pkgs.callPackage ./kube-vip { inherit kube-vip; };

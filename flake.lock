@@ -1,5 +1,49 @@
 {
   "nodes": {
+    "docker2nix": {
+      "inputs": {
+        "a2b": [],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "gomod2nix": [
+          "mangopkgs",
+          "gomod2nix"
+        ],
+        "mangonix": [
+          "mangonix"
+        ],
+        "mangopkgs": [
+          "mangopkgs"
+        ],
+        "nix2container": [
+          "mangopkgs",
+          "nix2container"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797838585,
+        "narHash": "sha256-isfsHtlUbtBfOY8wvAFlgx/7T3revPzKEGMtgs2s0nk=",
+        "owner": "UnstoppableMango",
+        "repo": "docker2nix",
+        "rev": "46b640636558c7a53bc91e4fd57d222488e5c292",
+        "type": "github"
+      },
+      "original": {
+        "owner": "UnstoppableMango",
+        "repo": "docker2nix",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -340,6 +384,7 @@
     },
     "root": {
       "inputs": {
+        "docker2nix": "docker2nix",
         "flake-parts": "flake-parts",
         "mangonix": "mangonix",
         "mangopkgs": "mangopkgs",
