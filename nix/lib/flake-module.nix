@@ -30,7 +30,9 @@
           inputs'.mangopkgs.packages.kube-vip
             or (throw "a2b: kube-vip is not packaged for ${pkgs.stdenv.hostPlatform.system}");
 
-        # openapi2go packages itself rather than going through mangopkgs.
+        # docker2nix and openapi2go package themselves rather than going
+        # through mangopkgs.
+        docker2nix = inputs'.docker2nix.packages.default;
         inherit (inputs'.openapi2go.packages) openapi2go;
 
         pulumi2nixLib = inputs.pulumi2nix.lib;
@@ -48,6 +50,8 @@
         lib = pkgs.writeText "lib-check" (builtins.toJSON (builtins.attrNames a2b));
 
         buf-workspace = pkgs.callPackage ./buf/checks/workspace { inherit a2b; };
+
+        docker2nix = pkgs.callPackage ./docker2nix/checks { inherit a2b; };
 
         flux = pkgs.callPackage ./flux/checks { inherit a2b; };
 
